@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ResumeBuilder Pro - Build Your Perfect Resume</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header Navigation -->
+    <header class="header">
+        <nav class="nav">
+            <div class="nav__brand">
+                <h1>ResumeBuilder Pro</h1>
+            </div>
+            <div class="nav__actions">
+                <button class="btn btn--outline btn--sm" id="loginBtn">Login</button>
+                <button class="btn btn--primary btn--sm" id="registerBtn">Sign Up</button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Landing Page -->
+    <main class="landing" id="landingPage">
+        <section class="hero">
+            <div class="container">
+                <div class="hero__content">
+                    <h1 class="hero__title">Build Your Perfect Resume in Minutes</h1>
+                    <p class="hero__subtitle">Create professional resumes with our easy-to-use builder. Choose from multiple templates and export as HTML or PDF.</p>
+                    <div class="hero__actions">
+                        <button class="btn btn--primary btn--lg" id="getStartedBtn">Get Started Free</button>
+                        <button class="btn btn--outline btn--lg" id="viewTemplatesBtn">View Templates</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="features">
+            <div class="container">
+                <h2>Why Choose ResumeBuilder Pro?</h2>
+                <div class="features__grid">
+                    <div class="feature__card">
+                        <div class="feature__icon">📝</div>
+                        <h3>Easy Multi-Step Form</h3>
+                        <p>Simple 4-step process to build your resume with guided form validation</p>
+                    </div>
+                    <div class="feature__card">
+                        <div class="feature__icon">🎨</div>
+                        <h3>Multiple Templates</h3>
+                        <p>Choose from Modern, Classic, Creative, and Minimal designs</p>
+                    </div>
+                    <div class="feature__card">
+                        <div class="feature__icon">👁️</div>
+                        <h3>Live Preview</h3>
+                        <p>See your resume update in real-time as you fill out the form</p>
+                    </div>
+                    <div class="feature__card">
+                        <div class="feature__icon">💾</div>
+                        <h3>Export Options</h3>
+                        <p>Download your resume as HTML or PDF format</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Authentication Modal -->
+    <div class="modal hidden" id="authModal">
+        <div class="modal__backdrop"></div>
+        <div class="modal__content">
+            <div class="modal__header">
+                <h2 id="authTitle">Login</h2>
+                <button class="modal__close" id="closeAuthModal">&times;</button>
+            </div>
+            <div class="modal__body">
+                <!-- Login Form -->
+                <form class="auth-form" id="loginForm">
+                    <div class="form-group">
+                        <label class="form-label" for="loginEmail">Email</label>
+                        <input type="email" id="loginEmail" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="loginPassword">Password</label>
+                        <input type="password" id="loginPassword" class="form-control" required>
+                    </div>
+                    <button type="submit" class="btn btn--primary btn--full-width">Login</button>
+                    <p class="auth-switch">Don't have an account? <a href="#" id="switchToRegister">Sign up</a></p>
+                </form>
+
+                <!-- Register Form -->
+                <form class="auth-form hidden" id="registerForm">
+                    <div class="form-group">
+                        <label class="form-label" for="registerName">Full Name</label>
+                        <input type="text" id="registerName" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="registerEmail">Email</label>
+                        <input type="email" id="registerEmail" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="registerPassword">Password</label>
+                        <input type="password" id="registerPassword" class="form-control" required>
+                    </div>
+                    <button type="submit" class="btn btn--primary btn--full-width">Sign Up</button>
+                    <p class="auth-switch">Already have an account? <a href="#" id="switchToLogin">Login</a></p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div class="dashboard hidden" id="dashboard">
+        <div class="dashboard__header">
+            <div class="container">
+                <div class="dashboard__nav">
+                    <h1>My Resumes</h1>
+                    <div class="dashboard__actions">
+                        <button class="btn btn--primary" id="createResumeBtn">Create New Resume</button>
+                        <button class="btn btn--outline" id="logoutBtn">Logout</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="dashboard__content">
+            <div class="container">
+                <div class="resumes-grid" id="resumesGrid">
+                    <!-- Resume cards will be dynamically generated -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Resume Builder -->
+    <div class="builder hidden" id="resumeBuilder">
+        <div class="builder__header">
+            <div class="container">
+                <div class="builder__nav">
+                    <button class="btn btn--outline btn--sm" id="backToDashboard">← Back to Dashboard</button>
+                    <div class="progress-indicator">
+                        <div class="progress-steps">
+                            <span class="progress-step active" data-step="1">1</span>
+                            <span class="progress-step" data-step="2">2</span>
+                            <span class="progress-step" data-step="3">3</span>
+                            <span class="progress-step" data-step="4">4</span>
+                        </div>
+                        <span class="progress-text">Step <span id="currentStep">1</span> of 4</span>
+                    </div>
+                    <button class="btn btn--primary btn--sm" id="saveResumeBtn">Save Progress</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="builder__content">
+            <div class="container">
+                <div class="builder__main">
+                    <div class="builder__form">
+                        <!-- Step 1: Personal Info -->
+                        <div class="form-step active" id="step1">
+                            <h2>Personal Information</h2>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label" for="fullName">Full Name *</label>
+                                    <input type="text" id="fullName" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="email">Email *</label>
+                                    <input type="email" id="email" class="form-control" required>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label" for="phone">Phone</label>
+                                    <input type="tel" id="phone" class="form-control">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="location">Location</label>
+                                    <input type="text" id="location" class="form-control">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label" for="linkedin">LinkedIn</label>
+                                    <input type="url" id="linkedin" class="form-control">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="github">GitHub</label>
+                                    <input type="url" id="github" class="form-control">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="website">Website</label>
+                                <input type="url" id="website" class="form-control">
+                            </div>
+                        </div>
+
+                        <!-- Step 2: Education -->
+                        <div class="form-step" id="step2">
+                            <h2>Education</h2>
+                            <div id="educationEntries">
+                                <div class="education-entry">
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label class="form-label">Institution *</label>
+                                            <input type="text" class="form-control education-institution" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label">Degree *</label>
+                                            <input type="text" class="form-control education-degree" required>
+                                        </div>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label class="form-label">Location</label>
+                                            <input type="text" class="form-control education-location">
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label">GPA</label>
+                                            <input type="text" class="form-control education-gpa">
+                                        </div>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label class="form-label">Start Year</label>
+                                            <input type="text" class="form-control education-start">
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label">End Year</label>
+                                            <input type="text" class="form-control education-end">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="button" class="btn btn--outline" id="addEducationBtn">Add Another Education</button>
+                        </div>
+
+                        <!-- Step 3: Projects -->
+                        <div class="form-step" id="step3">
+                            <h2>Projects</h2>
+                            <div id="projectEntries">
+                                <div class="project-entry">
+                                    <div class="form-group">
+                                        <label class="form-label">Project Title *</label>
+                                        <input type="text" class="form-control project-title" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Description *</label>
+                                        <textarea class="form-control project-description" rows="3" required></textarea>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Technologies Used</label>
+                                        <input type="text" class="form-control project-technologies" placeholder="React, Node.js, MongoDB">
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label class="form-label">Start Date</label>
+                                            <input type="text" class="form-control project-start">
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label">End Date</label>
+                                            <input type="text" class="form-control project-end">
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Project Link</label>
+                                        <input type="url" class="form-control project-link">
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="button" class="btn btn--outline" id="addProjectBtn">Add Another Project</button>
+                        </div>
+
+                        <!-- Step 4: Skills -->
+                        <div class="form-step" id="step4">
+                            <h2>Skills</h2>
+                            <div id="skillsEntries">
+                                <!-- Skills categories will be dynamically generated -->
+                            </div>
+                        </div>
+
+                        <!-- Navigation Buttons -->
+                        <div class="form-navigation">
+                            <button type="button" class="btn btn--outline" id="prevBtn" disabled>Previous</button>
+                            <button type="button" class="btn btn--primary" id="nextBtn">Next</button>
+                            <button type="button" class="btn btn--primary hidden" id="finishBtn">Finish Resume</button>
+                        </div>
+                    </div>
+
+                    <div class="builder__preview">
+                        <div class="preview-header">
+                            <h3>Live Preview</h3>
+                            <div class="template-selector">
+                                <label class="form-label">Template:</label>
+                                <select id="templateSelect" class="form-control">
+                                    <option value="modern">Modern Professional</option>
+                                    <option value="classic">Classic Formal</option>
+                                    <option value="creative">Creative Design</option>
+                                    <option value="minimal">Minimal Clean</option>
+                                      <option value="ats-friendly">ATS-Friendly</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="preview-content" id="resumePreview">
+                            <!-- Live preview will be rendered here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Template Selection Modal -->
+    <div class="modal hidden" id="templateModal">
+        <div class="modal__backdrop"></div>
+        <div class="modal__content modal__content--large">
+            <div class="modal__header">
+                <h2>Choose Your Template</h2>
+                <button class="modal__close" id="closeTemplateModal">&times;</button>
+            </div>
+            <div class="modal__body">
+                <div class="templates-grid" id="templatesGrid">
+                    <!-- Template cards will be dynamically generated -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Export Modal -->
+    <div class="modal hidden" id="exportModal">
+        <div class="modal__backdrop"></div>
+        <div class="modal__content">
+            <div class="modal__header">
+                <h2>Export Resume</h2>
+                <button class="modal__close" id="closeExportModal">&times;</button>
+            </div>
+            <div class="modal__body">
+                <div class="export-options">
+                    <button class="btn btn--primary btn--full-width export-btn" data-format="html">
+                        <span>📄</span> Export as HTML
+                    </button>
+                    <button class="btn btn--primary btn--full-width export-btn" data-format="pdf">
+                        <span>📑</span> Export as PDF
+                    </button>
+                </div>
+                <div class="export-progress hidden" id="exportProgress">
+                    <div class="progress-bar">
+                        <div class="progress-fill"></div>
+                    </div>
+                    <p class="export-status">Generating your resume...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay hidden" id="loadingOverlay">
+        <div class="loading-spinner"></div>
+        <p>Loading...</p>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
